@@ -12,6 +12,7 @@ import TradeDetailsModal from "./TradeDetailsModal";
 import FinalizeTradeSection from "./FinalizeTradeSection";
 import { toast } from "react-toastify";
 import axiosInstance from "../config/axios";
+import logo from "../Assets/logo4.jpg";
 
 const TradeInfo = ({ user }) => {
   const [activeTab, setActiveTab] = useState("list");
@@ -1259,7 +1260,7 @@ const TradeInfo = ({ user }) => {
       tradeNumber: selectedInvoiceTrade.tradeNumber || "",
       propertyAddress: `${invoiceKeyInfo.streetNumber || ""} ${
         invoiceKeyInfo.streetName || ""
-      }`.trim(),
+      }${invoiceKeyInfo.unit ? ` ${invoiceKeyInfo.unit}` : ""}`.trim(),
       commissionType:
         propertyTypeValue === "SALE" ? "commission percentage" : "half month",
       commissionPercentage: invoiceForm.commissionPercentage,
@@ -1313,7 +1314,7 @@ const TradeInfo = ({ user }) => {
       </style>
       </head><body>
         <div class="header">
-          <img src="/logo3.jpg" alt="ABC Realty Inc. Logo" onerror="console.log('Logo failed to load: ' + this.src); this.style.display='none';" />
+          <img src="${logo}" alt="ABC Realty Inc. Logo" onerror="console.log('Logo failed to load: ' + this.src); this.style.display='none';" />
                   <div style="font-size: 20px; font-weight: bold; margin-top: 8px;">ABC Realty Inc., Brokerage</div>
         <div>634 Champlain St <br/> Dieppe, NB E1A 1P4</div>
         <div>Phone: 123 456 7890 &nbsp; Fax: 123 456 7891</div>
@@ -1403,7 +1404,7 @@ const TradeInfo = ({ user }) => {
         tradeNumber: selectedInvoiceTrade.tradeNumber || "",
         propertyAddress: `${invoiceKeyInfo.streetNumber || ""} ${
           invoiceKeyInfo.streetName || ""
-        }`.trim(),
+        }${invoiceKeyInfo.unit ? ` ${invoiceKeyInfo.unit}` : ""}`.trim(),
         commissionDesc:
           propertyTypeValue === "SALE"
             ? `${invoiceKeyInfo.sellCommission || ""}%`
@@ -1749,7 +1750,7 @@ const TradeInfo = ({ user }) => {
       dealType: keyInfo.dealType || "",
       propertyAddress: `${keyInfo.streetNumber || ""} ${
         keyInfo.streetName || ""
-      }`.trim(),
+      }${keyInfo.unit ? ` ${keyInfo.unit}` : ""}`.trim(),
       salePrice: keyInfo.sellPrice || "",
       closingDate: keyInfo.closeDate || "",
       commissionPayable: commissionPayable.toFixed(2),
@@ -1922,7 +1923,7 @@ const TradeInfo = ({ user }) => {
         trade: selectedTrade.tradeNumber,
         propertyAddress: `${keyInfo.streetNumber || ""} ${
           keyInfo.streetName || ""
-        }`.trim(),
+        }${keyInfo.unit ? ` ${keyInfo.unit}` : ""}`.trim(),
         sellPrice: keyInfo.sellPrice || keyInfo.leasePrice || "",
         leasePrice: keyInfo.leasePrice || keyInfo.sellPrice || "",
         deposit: depositAmount,
@@ -2026,7 +2027,7 @@ const TradeInfo = ({ user }) => {
       </head>
       <body>
         <div class="header">
-          <img src="/logo3.jpg" alt="ABC Realty Inc. Logo" onerror="console.log('Logo failed to load: ' + this.src); this.style.display='none';" />
+          <img src="${logo}" alt="ABC Realty Inc. Logo" onerror="console.log('Logo failed to load: ' + this.src); this.style.display='none';" />
                   <div class="company-title">ABC Realty Inc., Brokerage</div>
         <div class="company-address">634 Champlain St Dieppe, NB E1A 1P4</div>
           <div>Office: 123 456 7890 | Fax: 123 456 7891</div>
@@ -2175,7 +2176,7 @@ const TradeInfo = ({ user }) => {
       </head>
       <body>
         <div class="header">
-          <img src="/logo3.jpg" alt="ABC Realty Inc. Logo" onerror="console.log('Logo failed to load: ' + this.src); this.style.display='none';" />
+          <img src="${logo}" alt="ABC Realty Inc. Logo" onerror="console.log('Logo failed to load: ' + this.src); this.style.display='none';" />
           <div class="company-title">ABC Realty Inc., Brokerage</div>
           <div class="company-address">634 Champlain St Dieppe, NB E1A 1P4</div>
           <div>Phone: 123 456 7890 | Fax: 123 456 7891</div>
@@ -2762,7 +2763,7 @@ const TradeInfo = ({ user }) => {
                         type="text"
                         value={`${invoiceKeyInfo.streetNumber || ""} ${
                           invoiceKeyInfo.streetName || ""
-                        }`.trim()}
+                        }${invoiceKeyInfo.unit ? ` ${invoiceKeyInfo.unit}` : ""}`.trim()}
                         readOnly
                         className="w-full rounded border-gray-300 bg-gray-100"
                       />
@@ -3697,3 +3698,4 @@ const TradeInfo = ({ user }) => {
 };
 
 export default TradeInfo;
+
